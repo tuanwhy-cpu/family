@@ -14,10 +14,8 @@
     }
 
     body {
-      background: linear-gradient(135deg, #fff1eb 0%, #ace0f9 50%, #e0c3fc 100%);
-      background-size: 200% 200%;
-      animation: bgShift 12s ease infinite;
-      color: #1e293b;
+      background: linear-gradient(145deg, #efe8dc 0%, #e4dacb 50%, #dcd2c2 100%);
+      color: #2f2923;
       display: flex;
       justify-content: center;
       align-items: center;
@@ -25,48 +23,38 @@
       padding: 20px;
     }
 
-    @keyframes bgShift {
-      0% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
-    }
-
     .dashboard {
       width: 100%;
-      max-width: 760px;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(12px);
-      padding: 36px 26px;
-      border-radius: 28px;
-      border: 2px solid rgba(255, 255, 255, 0.8);
-      box-shadow: 0 20px 45px rgba(30, 41, 59, 0.12);
+      max-width: 740px;
+      background: #fbf8f3;
+      padding: 34px 24px;
+      border-radius: 26px;
+      border: 1px solid #e6dccb;
+      box-shadow: 0 18px 40px rgba(66, 48, 28, 0.08);
     }
 
     .dashboard-header {
       text-align: center;
-      margin-bottom: 30px;
+      margin-bottom: 28px;
     }
 
     .dashboard-header h1 {
-      font-size: 25px;
-      font-weight: 800;
-      background: linear-gradient(90deg, #ff512f, #dd2476, #4776e6, #00b09b);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      letter-spacing: -0.3px;
+      font-size: 24px;
+      font-weight: 700;
+      color: #4a3525;
+      letter-spacing: -0.2px;
     }
 
     .dashboard-header p {
       font-size: 14px;
-      color: #475569;
-      margin-top: 8px;
-      font-weight: 500;
+      color: #7c6a58;
+      margin-top: 6px;
     }
 
     .icon-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 20px;
+      gap: 18px;
     }
 
     .icon-card {
@@ -78,98 +66,112 @@
       justify-content: center;
       text-align: center;
       text-decoration: none;
-      border-radius: 24px;
-      padding: 30px 18px;
-      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
-      color: #ffffff;
-      box-shadow: 0 10px 22px rgba(15, 23, 42, 0.12);
+      border-radius: 22px;
+      padding: 28px 16px;
+      color: #fdfaf5;
+      transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease, filter 0.3s ease;
+      box-shadow: 0 8px 18px rgba(58, 41, 24, 0.1);
     }
 
-    /* Ánh sáng lướt nhẹ khi hover */
-    .icon-card::before {
+    /* Ánh sáng ấm lướt nhẹ khi di chuột */
+    .icon-card::after {
       content: "";
       position: absolute;
       top: 0;
-      left: -100%;
-      width: 60%;
+      left: -110%;
+      width: 55%;
       height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
-      transform: skewX(-20deg);
-      transition: left 0.55s ease;
+      background: linear-gradient(90deg, transparent, rgba(255, 248, 235, 0.2), transparent);
+      transform: skewX(-18deg);
+      transition: left 0.6s ease;
     }
 
-    .icon-card:hover::before {
-      left: 140%;
+    .icon-card:hover::after {
+      left: 145%;
     }
 
     .icon-card:hover {
-      transform: translateY(-7px) scale(1.02);
-      box-shadow: 0 18px 32px rgba(15, 23, 42, 0.2);
+      transform: translateY(-5px);
+      box-shadow: 0 14px 26px rgba(58, 41, 24, 0.16);
+      filter: brightness(1.03);
     }
 
     .icon-card:active {
-      transform: scale(0.97);
+      transform: scale(0.98);
     }
 
-    /* Bảng màu rực rỡ cho từng thẻ */
+    /* Bảng màu trầm ấm: Hổ phách - Đất nung - Xanh cổ vịt - Xanh rêu */
     .card-debt {
-      background: linear-gradient(135deg, #ff9966 0%, #ff5e62 100%);
+      background: linear-gradient(135deg, #c67d3b 0%, #9c5821 100%);
     }
 
     .card-han {
-      background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%);
+      background: linear-gradient(135deg, #b85d4b 0%, #8c4134 100%);
     }
 
     .card-tung {
-      background: linear-gradient(135deg, #36d1dc 0%, #5b86e5 100%);
+      background: linear-gradient(135deg, #3f7c78 0%, #295754 100%);
     }
 
     .card-docs {
-      background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+      background: linear-gradient(135deg, #587c54 0%, #3d593a 100%);
     }
 
-    /* Khung icon nổi bật */
+    /* Khung icon sinh động nhẹ nhàng */
     .icon-box {
-      width: 74px;
-      height: 74px;
-      border-radius: 22px;
-      background: rgba(255, 255, 255, 0.24);
-      border: 1.5px solid rgba(255, 255, 255, 0.45);
+      width: 68px;
+      height: 68px;
+      border-radius: 20px;
+      background: rgba(255, 250, 240, 0.16);
+      border: 1px solid rgba(255, 250, 240, 0.28);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 34px;
+      font-size: 30px;
       margin-bottom: 14px;
-      color: #ffffff;
-      box-shadow: inset 0 2px 8px rgba(255, 255, 255, 0.35);
-      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+      color: #fffaf0;
+      animation: gentleFloat 3.6s ease-in-out infinite;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.3s ease;
+    }
+
+    .icon-card:nth-child(2) .icon-box {
+      animation-delay: 0.5s;
+    }
+
+    .icon-card:nth-child(3) .icon-box {
+      animation-delay: 1s;
+    }
+
+    .icon-card:nth-child(4) .icon-box {
+      animation-delay: 1.5s;
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
     }
 
     .icon-card:hover .icon-box {
-      transform: scale(1.14) rotate(-6deg);
-      background: rgba(255, 255, 255, 0.34);
+      animation: none;
+      transform: scale(1.12) rotate(-5deg);
+      background: rgba(255, 250, 240, 0.25);
     }
 
     .icon-card:nth-child(even):hover .icon-box {
-      transform: scale(1.14) rotate(6deg);
+      transform: scale(1.12) rotate(5deg);
     }
 
     .icon-title {
-      font-size: 16.5px;
-      font-weight: 700;
+      font-size: 16px;
+      font-weight: 600;
       line-height: 1.4;
-      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+      letter-spacing: 0.1px;
     }
 
-    .icon-badge {
-      margin-top: 8px;
-      font-size: 11.5px;
-      font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.22);
-      color: #ffffff;
-      letter-spacing: 0.2px;
+    .icon-sub {
+      margin-top: 6px;
+      font-size: 12px;
+      color: rgba(255, 250, 240, 0.82);
     }
 
     @media (max-width: 520px) {
@@ -184,14 +186,14 @@
 
       .icon-card {
         padding: 22px 12px;
-        border-radius: 20px;
+        border-radius: 18px;
       }
 
       .icon-box {
-        width: 62px;
-        height: 62px;
-        font-size: 28px;
-        border-radius: 18px;
+        width: 58px;
+        height: 58px;
+        font-size: 26px;
+        border-radius: 16px;
       }
 
       .icon-title {
@@ -205,7 +207,7 @@
   <div class="dashboard">
     <div class="dashboard-header">
       <h1>Bảng Điều Khiển Gia Đình</h1>
-      <p>Chạm vào từng thẻ màu để mở nhanh sang tab mới</p>
+      <p>Chọn mục cần mở để chuyển sang tab mới</p>
     </div>
 
     <div class="icon-grid">
@@ -213,37 +215,37 @@
       <!-- 1. Sổ ghi nợ -->
       <a href="https://script.google.com/macros/s/AKfycbxXfdP5LfIXFnlhRfAOTzQPRcyP9if8UY54bhVAFxXy0asM6onIHeUR2G1USMUT6bzr_w/exec" target="_blank" rel="noopener noreferrer" class="icon-card card-debt">
         <div class="icon-box">
-          <i class="fa-solid fa-wallet"></i>
+          <i class="fa-solid fa-book-bookmark"></i>
         </div>
         <span class="icon-title">Sổ ghi nợ</span>
-        <span class="icon-badge">Quản lý thu chi</span>
+        <span class="icon-sub">Theo dõi công nợ</span>
       </a>
 
       <!-- 2. Kết quả học tập của Hân -->
       <a href="https://docs.google.com/spreadsheets/link-hoc-tap-han" target="_blank" rel="noopener noreferrer" class="icon-card card-han">
         <div class="icon-box">
-          <i class="fa-solid fa-sparkles"></i>
+          <i class="fa-solid fa-feather-pointed"></i>
         </div>
         <span class="icon-title">Kết quả học tập của Hân</span>
-        <span class="icon-badge">Góc học tập</span>
+        <span class="icon-sub">Hồ sơ học tập</span>
       </a>
 
       <!-- 3. Kết quả học tập của Tùng -->
       <a href="https://docs.google.com/spreadsheets/link-hoc-tap-tung" target="_blank" rel="noopener noreferrer" class="icon-card card-tung">
         <div class="icon-box">
-          <i class="fa-solid fa-rocket"></i>
+          <i class="fa-solid fa-compass"></i>
         </div>
         <span class="icon-title">Kết quả học tập của Tùng</span>
-        <span class="icon-badge">Góc học tập</span>
+        <span class="icon-sub">Hồ sơ học tập</span>
       </a>
 
       <!-- 4. Giấy tờ gia đình -->
       <a href="https://drive.google.com/drive/folders/link-giay-to-gia-dinh" target="_blank" rel="noopener noreferrer" class="icon-card card-docs">
         <div class="icon-box">
-          <i class="fa-solid fa-shield-heart"></i>
+          <i class="fa-solid fa-house-chimney-user"></i>
         </div>
         <span class="icon-title">Giấy tờ gia đình</span>
-        <span class="icon-badge">Lưu trữ hồ sơ</span>
+        <span class="icon-sub">Lưu trữ chung</span>
       </a>
 
     </div>
