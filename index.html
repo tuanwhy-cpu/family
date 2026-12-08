@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bảng Điều Khiển Gia Đình</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #fff1eb 0%, #ace0f9 50%, #e0c3fc 100%);
+      background-size: 200% 200%;
+      animation: bgShift 12s ease infinite;
+      color: #1e293b;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    @keyframes bgShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .dashboard {
+      width: 100%;
+      max-width: 760px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      padding: 36px 26px;
+      border-radius: 28px;
+      border: 2px solid rgba(255, 255, 255, 0.8);
+      box-shadow: 0 20px 45px rgba(30, 41, 59, 0.12);
+    }
+
+    .dashboard-header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .dashboard-header h1 {
+      font-size: 25px;
+      font-weight: 800;
+      background: linear-gradient(90deg, #ff512f, #dd2476, #4776e6, #00b09b);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: -0.3px;
+    }
+
+    .dashboard-header p {
+      font-size: 14px;
+      color: #475569;
+      margin-top: 8px;
+      font-weight: 500;
+    }
+
+    .icon-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .icon-card {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      text-decoration: none;
+      border-radius: 24px;
+      padding: 30px 18px;
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+      color: #ffffff;
+      box-shadow: 0 10px 22px rgba(15, 23, 42, 0.12);
+    }
+
+    /* Ánh sáng lướt nhẹ khi hover */
+    .icon-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+      transform: skewX(-20deg);
+      transition: left 0.55s ease;
+    }
+
+    .icon-card:hover::before {
+      left: 140%;
+    }
+
+    .icon-card:hover {
+      transform: translateY(-7px) scale(1.02);
+      box-shadow: 0 18px 32px rgba(15, 23, 42, 0.2);
+    }
+
+    .icon-card:active {
+      transform: scale(0.97);
+    }
+
+    /* Bảng màu rực rỡ cho từng thẻ */
+    .card-debt {
+      background: linear-gradient(135deg, #ff9966 0%, #ff5e62 100%);
+    }
+
+    .card-han {
+      background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%);
+    }
+
+    .card-tung {
+      background: linear-gradient(135deg, #36d1dc 0%, #5b86e5 100%);
+    }
+
+    .card-docs {
+      background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+    }
+
+    /* Khung icon nổi bật */
+    .icon-box {
+      width: 74px;
+      height: 74px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.24);
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 34px;
+      margin-bottom: 14px;
+      color: #ffffff;
+      box-shadow: inset 0 2px 8px rgba(255, 255, 255, 0.35);
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .icon-card:hover .icon-box {
+      transform: scale(1.14) rotate(-6deg);
+      background: rgba(255, 255, 255, 0.34);
+    }
+
+    .icon-card:nth-child(even):hover .icon-box {
+      transform: scale(1.14) rotate(6deg);
+    }
+
+    .icon-title {
+      font-size: 16.5px;
+      font-weight: 700;
+      line-height: 1.4;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    }
+
+    .icon-badge {
+      margin-top: 8px;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      letter-spacing: 0.2px;
+    }
+
+    @media (max-width: 520px) {
+      .dashboard {
+        padding: 24px 16px;
+        border-radius: 22px;
+      }
+
+      .icon-grid {
+        gap: 14px;
+      }
+
+      .icon-card {
+        padding: 22px 12px;
+        border-radius: 20px;
+      }
+
+      .icon-box {
+        width: 62px;
+        height: 62px;
+        font-size: 28px;
+        border-radius: 18px;
+      }
+
+      .icon-title {
+        font-size: 14.5px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="dashboard">
+    <div class="dashboard-header">
+      <h1>Bảng Điều Khiển Gia Đình</h1>
+      <p>Chạm vào từng thẻ màu để mở nhanh sang tab mới</p>
+    </div>
+
+    <div class="icon-grid">
+      
+      <!-- 1. Sổ ghi nợ -->
+      <a href="https://script.google.com/macros/s/AKfycbxXfdP5LfIXFnlhRfAOTzQPRcyP9if8UY54bhVAFxXy0asM6onIHeUR2G1USMUT6bzr_w/exec" target="_blank" rel="noopener noreferrer" class="icon-card card-debt">
+        <div class="icon-box">
+          <i class="fa-solid fa-wallet"></i>
+        </div>
+        <span class="icon-title">Sổ ghi nợ</span>
+        <span class="icon-badge">Quản lý thu chi</span>
+      </a>
+
+      <!-- 2. Kết quả học tập của Hân -->
+      <a href="https://docs.google.com/spreadsheets/link-hoc-tap-han" target="_blank" rel="noopener noreferrer" class="icon-card card-han">
+        <div class="icon-box">
+          <i class="fa-solid fa-sparkles"></i>
+        </div>
+        <span class="icon-title">Kết quả học tập của Hân</span>
+        <span class="icon-badge">Góc học tập</span>
+      </a>
+
+      <!-- 3. Kết quả học tập của Tùng -->
+      <a href="https://docs.google.com/spreadsheets/link-hoc-tap-tung" target="_blank" rel="noopener noreferrer" class="icon-card card-tung">
+        <div class="icon-box">
+          <i class="fa-solid fa-rocket"></i>
+        </div>
+        <span class="icon-title">Kết quả học tập của Tùng</span>
+        <span class="icon-badge">Góc học tập</span>
+      </a>
+
+      <!-- 4. Giấy tờ gia đình -->
+      <a href="https://drive.google.com/drive/folders/link-giay-to-gia-dinh" target="_blank" rel="noopener noreferrer" class="icon-card card-docs">
+        <div class="icon-box">
+          <i class="fa-solid fa-shield-heart"></i>
+        </div>
+        <span class="icon-title">Giấy tờ gia đình</span>
+        <span class="icon-badge">Lưu trữ hồ sơ</span>
+      </a>
+
+    </div>
+  </div>
+
+</body>
+</html>
