@@ -25,7 +25,7 @@
 
     .dashboard {
       width: 100%;
-      max-width: 740px;
+      max-width: 760px;
       background: #fbf8f3;
       padding: 34px 24px;
       border-radius: 26px;
@@ -34,6 +34,7 @@
     }
 
     .dashboard-header {
+      position: relative;
       text-align: center;
       margin-bottom: 28px;
     }
@@ -51,6 +52,49 @@
       margin-top: 6px;
     }
 
+    /* Nút quay lại ở trang con */
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid #d9cbb6;
+      background: #f3ece0;
+      color: #4a3525;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .back-btn:hover {
+      background: #e7dccb;
+      transform: translateX(-3px);
+    }
+
+    /* Chuyển đổi giữa trang chính và trang con */
+    .view-panel {
+      display: none;
+      animation: panelFadeIn 0.35s ease;
+    }
+
+    .view-panel.active {
+      display: block;
+    }
+
+    @keyframes panelFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
     .icon-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -66,9 +110,11 @@
       justify-content: center;
       text-align: center;
       text-decoration: none;
+      border: none;
       border-radius: 22px;
       padding: 28px 16px;
       color: #fdfaf5;
+      cursor: pointer;
       transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease, filter 0.3s ease;
       box-shadow: 0 8px 18px rgba(58, 41, 24, 0.1);
     }
@@ -100,7 +146,7 @@
       transform: scale(0.98);
     }
 
-    /* Bảng màu trầm ấm: Hổ phách - Đất nung - Xanh cổ vịt - Xanh rêu */
+    /* Bảng màu trầm ấm: Hổ phách - Đất nung - Xanh cổ vịt - Xanh rêu - Gỗ sồi */
     .card-debt {
       background: linear-gradient(135deg, #c67d3b 0%, #9c5821 100%);
     }
@@ -115,6 +161,19 @@
 
     .card-docs {
       background: linear-gradient(135deg, #587c54 0%, #3d593a 100%);
+    }
+
+    .card-tuan {
+      background: linear-gradient(135deg, #755b48 0%, #4e3a2b 100%);
+    }
+
+    /* Màu trầm ấm riêng cho các thẻ bên trong Công việc của Ba Tuấn */
+    .work-handover {
+      background: linear-gradient(135deg, #b56537 0%, #87441e 100%);
+    }
+
+    .work-reconcile {
+      background: linear-gradient(135deg, #3f7370 0%, #274c4a 100%);
     }
 
     /* Khung icon sinh động nhẹ nhàng */
@@ -134,17 +193,10 @@
       transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.3s ease;
     }
 
-    .icon-card:nth-child(2) .icon-box {
-      animation-delay: 0.5s;
-    }
-
-    .icon-card:nth-child(3) .icon-box {
-      animation-delay: 1s;
-    }
-
-    .icon-card:nth-child(4) .icon-box {
-      animation-delay: 1.5s;
-    }
+    .icon-card:nth-child(2) .icon-box { animation-delay: 0.45s; }
+    .icon-card:nth-child(3) .icon-box { animation-delay: 0.9s; }
+    .icon-card:nth-child(4) .icon-box { animation-delay: 1.35s; }
+    .icon-card:nth-child(5) .icon-box { animation-delay: 1.8s; }
 
     @keyframes gentleFloat {
       0%, 100% { transform: translateY(0px); }
@@ -171,7 +223,156 @@
     .icon-sub {
       margin-top: 6px;
       font-size: 12px;
-      color: rgba(255, 250, 240, 0.82);
+      color: rgba(255, 250, 240, 0.84);
+    }
+
+    /* Màn hình nhập mật khẩu (Modal) */
+    .passcode-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(42, 30, 18, 0.45);
+      backdrop-filter: blur(5px);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      z-index: 1000;
+      animation: overlayFadeIn 0.22s ease;
+    }
+
+    .passcode-overlay.active {
+      display: flex;
+    }
+
+    @keyframes overlayFadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .passcode-modal {
+      width: 100%;
+      max-width: 390px;
+      background: #fbf8f3;
+      border: 1px solid #dfd3c0;
+      border-radius: 24px;
+      padding: 28px 22px;
+      text-align: center;
+      box-shadow: 0 22px 48px rgba(45, 31, 16, 0.24);
+      animation: modalPopIn 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes modalPopIn {
+      from {
+        opacity: 0;
+        transform: scale(0.92) translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    .lock-icon-circle {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 14px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #755b48 0%, #4e3a2b 100%);
+      color: #fffaf0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      box-shadow: 0 8px 18px rgba(78, 58, 43, 0.2);
+    }
+
+    .passcode-modal h2 {
+      font-size: 19px;
+      font-weight: 700;
+      color: #4a3525;
+      margin-bottom: 6px;
+    }
+
+    .passcode-modal p {
+      font-size: 13.5px;
+      color: #7c6a58;
+      margin-bottom: 18px;
+    }
+
+    .passcode-input {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: 1.5px solid #d5c6b0;
+      background: #ffffff;
+      color: #2f2923;
+      font-size: 16px;
+      text-align: center;
+      letter-spacing: 3px;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .passcode-input:focus {
+      border-color: #9c5821;
+      box-shadow: 0 0 0 3px rgba(156, 88, 33, 0.14);
+    }
+
+    .passcode-input.error {
+      border-color: #b84a39;
+      animation: shakeInput 0.32s ease;
+    }
+
+    @keyframes shakeInput {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+
+    .passcode-error {
+      min-height: 20px;
+      margin-top: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #b84a39;
+    }
+
+    .passcode-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .btn-cancel,
+    .btn-confirm {
+      padding: 12px 14px;
+      border-radius: 14px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: all 0.22s ease;
+    }
+
+    .btn-cancel {
+      background: #efe6d8;
+      color: #5c4836;
+    }
+
+    .btn-cancel:hover {
+      background: #e3d6c3;
+    }
+
+    .btn-confirm {
+      background: linear-gradient(135deg, #c67d3b 0%, #9c5821 100%);
+      color: #fffaf0;
+      box-shadow: 0 6px 14px rgba(156, 88, 33, 0.25);
+    }
+
+    .btn-confirm:hover {
+      filter: brightness(1.05);
+      transform: translateY(-1px);
     }
 
     @media (max-width: 520px) {
@@ -205,51 +406,181 @@
 <body>
 
   <div class="dashboard">
-    <div class="dashboard-header">
-      <h1>Bảng Điều Khiển Gia Đình</h1>
-      <p>Chọn mục cần mở để chuyển sang tab mới</p>
+
+    <!-- TRANG CHÍNH -->
+    <div id="home-view" class="view-panel active">
+      <div class="dashboard-header">
+        <h1>Bảng Điều Khiển Gia Đình</h1>
+        <p>Chọn mục cần mở để chuyển sang tab mới hoặc mở danh mục con</p>
+      </div>
+
+      <div class="icon-grid">
+        <!-- 1. Sổ ghi nợ -->
+        <a href="https://script.google.com/macros/s/AKfycbxXfdP5LfIXFnlhRfAOTzQPRcyP9if8UY54bhVAFxXy0asM6onIHeUR2G1USMUT6bzr_w/exec" target="_blank" rel="noopener noreferrer" class="icon-card card-debt">
+          <div class="icon-box">
+            <i class="fa-solid fa-book-bookmark"></i>
+          </div>
+          <span class="icon-title">Sổ ghi nợ</span>
+          <span class="icon-sub">Theo dõi công nợ</span>
+        </a>
+
+        <!-- 2. Kết quả học tập của Hân -->
+        <a href="https://docs.google.com/spreadsheets/link-hoc-tap-han" target="_blank" rel="noopener noreferrer" class="icon-card card-han">
+          <div class="icon-box">
+            <i class="fa-solid fa-feather-pointed"></i>
+          </div>
+          <span class="icon-title">Kết quả học tập của Hân</span>
+          <span class="icon-sub">Hồ sơ học tập</span>
+        </a>
+
+        <!-- 3. Kết quả học tập của Tùng -->
+        <a href="https://docs.google.com/spreadsheets/link-hoc-tap-tung" target="_blank" rel="noopener noreferrer" class="icon-card card-tung">
+          <div class="icon-box">
+            <i class="fa-solid fa-compass"></i>
+          </div>
+          <span class="icon-title">Kết quả học tập của Tùng</span>
+          <span class="icon-sub">Hồ sơ học tập</span>
+        </a>
+
+        <!-- 4. Giấy tờ gia đình -->
+        <a href="https://drive.google.com/drive/folders/link-giay-to-gia-dinh" target="_blank" rel="noopener noreferrer" class="icon-card card-docs">
+          <div class="icon-box">
+            <i class="fa-solid fa-house-chimney-user"></i>
+          </div>
+          <span class="icon-title">Giấy tờ gia đình</span>
+          <span class="icon-sub">Lưu trữ chung</span>
+        </a>
+
+        <!-- 5. Công việc của Ba Tuấn (Mở màn hình mật khẩu trước) -->
+        <button type="button" onclick="openPasscodeModal()" class="icon-card card-tuan">
+          <div class="icon-box">
+            <i class="fa-solid fa-lock"></i>
+          </div>
+          <span class="icon-title">Công việc của Ba Tuấn</span>
+          <span class="icon-sub">Yêu cầu mật khẩu</span>
+        </button>
+      </div>
     </div>
 
-    <div class="icon-grid">
-      
-      <!-- 1. Sổ ghi nợ -->
-      <a href="https://script.google.com/macros/s/AKfycbxXfdP5LfIXFnlhRfAOTzQPRcyP9if8UY54bhVAFxXy0asM6onIHeUR2G1USMUT6bzr_w/exec" target="_blank" rel="noopener noreferrer" class="icon-card card-debt">
-        <div class="icon-box">
-          <i class="fa-solid fa-book-bookmark"></i>
-        </div>
-        <span class="icon-title">Sổ ghi nợ</span>
-        <span class="icon-sub">Theo dõi công nợ</span>
-      </a>
+    <!-- TRANG CON: CÔNG VIỆC CỦA BA TUẤN -->
+    <div id="tuan-work-view" class="view-panel">
+      <button type="button" onclick="openView('home-view')" class="back-btn">
+        <i class="fa-solid fa-arrow-left"></i>
+        <span>Quay lại trang chính</span>
+      </button>
 
-      <!-- 2. Kết quả học tập của Hân -->
-      <a href="https://docs.google.com/spreadsheets/link-hoc-tap-han" target="_blank" rel="noopener noreferrer" class="icon-card card-han">
-        <div class="icon-box">
-          <i class="fa-solid fa-feather-pointed"></i>
-        </div>
-        <span class="icon-title">Kết quả học tập của Hân</span>
-        <span class="icon-sub">Hồ sơ học tập</span>
-      </a>
+      <div class="dashboard-header">
+        <h1>Công Việc của Ba Tuấn</h1>
+        <p>Chọn biểu tượng bên dưới để mở link sang tab mới</p>
+      </div>
 
-      <!-- 3. Kết quả học tập của Tùng -->
-      <a href="https://docs.google.com/spreadsheets/link-hoc-tap-tung" target="_blank" rel="noopener noreferrer" class="icon-card card-tung">
-        <div class="icon-box">
-          <i class="fa-solid fa-compass"></i>
-        </div>
-        <span class="icon-title">Kết quả học tập của Tùng</span>
-        <span class="icon-sub">Hồ sơ học tập</span>
-      </a>
+      <div class="icon-grid">
+        <!-- Bàn giao lô hàng -->
+        <a href="https://tuanwhy-cpu.github.io/form-ban-giao/" target="_blank" rel="noopener noreferrer" class="icon-card work-handover">
+          <div class="icon-box">
+            <i class="fa-solid fa-dolly"></i>
+          </div>
+          <span class="icon-title">Bàn giao lô hàng</span>
+          <span class="icon-sub">Form bàn giao lô</span>
+        </a>
 
-      <!-- 4. Giấy tờ gia đình -->
-      <a href="https://drive.google.com/drive/folders/link-giay-to-gia-dinh" target="_blank" rel="noopener noreferrer" class="icon-card card-docs">
-        <div class="icon-box">
-          <i class="fa-solid fa-house-chimney-user"></i>
-        </div>
-        <span class="icon-title">Giấy tờ gia đình</span>
-        <span class="icon-sub">Lưu trữ chung</span>
-      </a>
-
+        <!-- Đối soát bù đơn hàng -->
+        <a href="https://tuanwhy-cpu.github.io/quet-ma-van-don/" target="_blank" rel="noopener noreferrer" class="icon-card work-reconcile">
+          <div class="icon-box">
+            <i class="fa-solid fa-scale-balanced"></i>
+          </div>
+          <span class="icon-title">Đối soát bù đơn hàng</span>
+          <span class="icon-sub">Quét mã & đối soát</span>
+        </a>
+      </div>
     </div>
+
   </div>
+
+  <!-- MÀN HÌNH NHẬP MẬT KHẨU -->
+  <div id="passcode-overlay" class="passcode-overlay" role="dialog" aria-modal="true" aria-labelledby="passcode-title">
+    <form class="passcode-modal" onsubmit="verifyPasscode(event)">
+      <div class="lock-icon-circle">
+        <i class="fa-solid fa-key"></i>
+      </div>
+      <h2 id="passcode-title">Xác Thực Truy Cập</h2>
+      <p>Nhập mật khẩu để mở mục Công việc của Ba Tuấn</p>
+
+      <input
+        type="password"
+        id="passcode-input"
+        class="passcode-input"
+        placeholder="••••••"
+        autocomplete="off"
+        required
+      >
+
+      <div id="passcode-error" class="passcode-error"></div>
+
+      <div class="passcode-actions">
+        <button type="button" class="btn-cancel" onclick="closePasscodeModal()">Hủy</button>
+        <button type="submit" class="btn-confirm">Xác nhận</button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    // Đổi mật khẩu tại đây nếu cần
+    const WORK_PASSCODE = "123456";
+
+    function openView(viewId) {
+      document.querySelectorAll('.view-panel').forEach(panel => {
+        panel.classList.remove('active');
+      });
+      const targetPanel = document.getElementById(viewId);
+      if (targetPanel) {
+        targetPanel.classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function openPasscodeModal() {
+      const overlay = document.getElementById('passcode-overlay');
+      const input = document.getElementById('passcode-input');
+      const errorEl = document.getElementById('passcode-error');
+
+      input.value = '';
+      input.classList.remove('error');
+      errorEl.textContent = '';
+      overlay.classList.add('active');
+
+      setTimeout(() => input.focus(), 60);
+    }
+
+    function closePasscodeModal() {
+      const overlay = document.getElementById('passcode-overlay');
+      overlay.classList.remove('active');
+    }
+
+    function verifyPasscode(event) {
+      event.preventDefault();
+      const input = document.getElementById('passcode-input');
+      const errorEl = document.getElementById('passcode-error');
+
+      if (input.value === WORK_PASSCODE) {
+        closePasscodeModal();
+        openView('tuan-work-view');
+      } else {
+        errorEl.textContent = 'Mật khẩu chưa đúng, vui lòng thử lại.';
+        input.classList.remove('error');
+        void input.offsetWidth;
+        input.classList.add('error');
+        input.select();
+      }
+    }
+
+    // Đóng màn hình mật khẩu khi bấm phím Esc
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        closePasscodeModal();
+      }
+    });
+  </script>
 
 </body>
 </html>
